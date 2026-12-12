@@ -1,0 +1,497 @@
+@import "tailwindcss";
+
+:root {
+  --clr-primary: #F05A91;    /* main pink */
+  --clr-red: #D9234B;        /* distinctive crimson-red accent for Services */
+  --clr-red-deep: #B4173A;   /* accessible deep crimson-red */
+  --clr-red-soft: #FFF2F5;   /* subtle rose-red surface tint */
+  --clr-accent: #F4C84A;     /* highlight yellow */
+  --clr-bg: #FAF8F4;         /* off-white background */
+  --clr-text: #24212A;       /* charcoal text */
+  --clr-muted: #5F5A66;      /* accessible secondary charcoal */
+  --clr-surface: #FFFFFF;    /* clean card surface */
+  --clr-border: #E5E0D7;     /* subtle warm hairline border */
+  --clr-gradient: linear-gradient(135deg, #F05A91 0%, #F4C84A 100%);
+  --clr-pink-red-gradient: linear-gradient(135deg, #D9234B 0%, #F05A91 65%, #F4C84A 100%);
+  --clr-gradient-soft: linear-gradient(135deg, rgba(240, 90, 145, 0.14) 0%, rgba(244, 200, 74, 0.2) 100%);
+  --radius-card: 16px;       /* consistent corner radius */
+  --radius: 16px;
+  --gap: 16px;
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  background-color: var(--clr-bg);
+  color: var(--clr-text);
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--clr-bg);
+  color: var(--clr-text);
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-sans);
+  text-wrap: balance;
+}
+
+.font-mono-tabular {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Brand backbone pink -> yellow gradient */
+.cft-brand-gradient {
+  background: var(--clr-gradient);
+}
+
+.cft-pink-red-gradient {
+  background: var(--clr-pink-red-gradient);
+}
+
+.cft-brand-gradient-soft {
+  background: var(--clr-gradient-soft);
+}
+
+/* High-contrast accessible buttons using brand tokens only */
+.cft-btn-accent {
+  background-color: var(--clr-accent);
+  color: var(--clr-text);
+  border-radius: var(--radius-card);
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+.cft-btn-accent:hover {
+  filter: brightness(0.95);
+}
+
+.cft-btn-charcoal {
+  background-color: var(--clr-text);
+  color: var(--clr-bg);
+  border-radius: var(--radius-card);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.cft-btn-charcoal:hover {
+  opacity: 0.92;
+}
+
+/* Consistent curved-square card */
+.cft-card {
+  background-color: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-card);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cft-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--clr-primary);
+  box-shadow: 0 10px 24px -16px rgba(36, 33, 42, 0.16);
+}
+
+/* Keyboard accessibility focus states */
+:focus-visible {
+  outline: 2px solid var(--clr-text);
+  outline-offset: 2px;
+}
+
+/* Lightweight cinematic SVG connectivity animations for Home Page QR visual */
+@keyframes cft-qr-stand-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes cft-qr-line-draw {
+  from {
+    stroke-dashoffset: 100;
+    opacity: 0.15;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes cft-qr-node-appear {
+  from {
+    opacity: 0;
+    transform: scale(0.45);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes cft-qr-node-glow {
+  0%, 100% {
+    opacity: 0.36;
+    transform: scale(0.94);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes cft-icon-intro {
+  from {
+    opacity: 0.55;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Calm 8-second staggered activation loop: gentle 1.04x lift + subtle brightness */
+@keyframes cft-icon-activate {
+  0%, 82%, 100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  7% {
+    transform: scale(1.04);
+    filter: brightness(1.09);
+  }
+  16% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+
+@keyframes cft-icon-glow-pulse {
+  0%, 82%, 100% {
+    opacity: 0.12;
+    transform: scale(0.96);
+  }
+  7% {
+    opacity: 0.62;
+    transform: scale(1.08);
+  }
+  18% {
+    opacity: 0.12;
+    transform: scale(0.96);
+  }
+}
+
+@keyframes cft-icon-ring-ripple {
+  0% {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  4% {
+    opacity: 0.72;
+    transform: scale(1.02);
+  }
+  18% {
+    opacity: 0;
+    transform: scale(1.16);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.16);
+  }
+}
+
+.cft-qr-stand-enter {
+  opacity: 0;
+  animation: cft-qr-stand-enter 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.05s forwards;
+}
+
+.cft-qr-line {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: cft-qr-line-draw 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.cft-qr-dot {
+  opacity: 0;
+  transform-origin: 0 0;
+  animation: cft-qr-node-appear 0.36s ease-out forwards;
+}
+
+.cft-qr-halo {
+  opacity: 0;
+  transform-origin: 0 0;
+  animation:
+    cft-qr-node-appear 0.36s ease-out forwards,
+    cft-qr-node-glow 3.4s ease-in-out 1.8s infinite;
+}
+
+.cft-icon-stage {
+  opacity: 0.55;
+  transform-origin: 0 0;
+  animation: cft-icon-intro 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.cft-icon-body {
+  transform-origin: 0 0;
+  animation: cft-icon-activate 8s ease-in-out infinite;
+}
+
+.cft-icon-glow {
+  opacity: 0.12;
+  transform-origin: 0 0;
+  animation: cft-icon-glow-pulse 8s ease-in-out infinite;
+}
+
+.cft-icon-ring {
+  opacity: 0;
+  transform-origin: 0 0;
+  animation: cft-icon-ring-ripple 8s ease-out infinite;
+}
+
+/* Smooth GPU-composited ambient orbiting ribbons & interactive hover for QR Stand */
+@keyframes cft-orbit-float-a {
+  0%, 100% {
+    opacity: 0.72;
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    opacity: 0.96;
+    transform: translateY(-2.5px) scale(1.022);
+  }
+}
+
+@keyframes cft-orbit-float-b {
+  0%, 100% {
+    opacity: 0.62;
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translateY(2.5px) scale(1.02);
+  }
+}
+
+@keyframes cft-pedestal-breathe {
+  0%, 100% {
+    opacity: 0.88;
+    transform: scaleX(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleX(1.025);
+  }
+}
+
+.cft-orbit-ring-a {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cft-orbit-float-a 6.8s ease-in-out infinite;
+}
+
+.cft-orbit-ring-b {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cft-orbit-float-b 8.4s ease-in-out 0.8s infinite;
+}
+
+.cft-pedestal-glow {
+  animation: cft-pedestal-breathe 4.8s ease-in-out infinite;
+}
+
+.cft-icon-hover {
+  transform-origin: 0 0;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cft-platform-node {
+  cursor: pointer;
+}
+
+.cft-platform-node:hover .cft-icon-hover {
+  transform: scale(1.07);
+}
+
+/* Lightweight sequential vertical flow animations for Connected Platforms list */
+@keyframes cft-flow-card-highlight {
+  0%, 80%, 100% {
+    border-color: rgba(240, 90, 145, 0.22);
+    box-shadow: 0 8px 22px -18px rgba(36, 33, 42, 0.22);
+  }
+  8% {
+    border-color: rgba(240, 90, 145, 0.58);
+    box-shadow: 0 12px 28px -16px rgba(240, 90, 145, 0.36), 0 0 0 1px rgba(244, 200, 74, 0.35);
+  }
+  18% {
+    border-color: rgba(240, 90, 145, 0.22);
+    box-shadow: 0 8px 22px -18px rgba(36, 33, 42, 0.22);
+  }
+}
+
+@keyframes cft-flow-badge-lift {
+  0%, 80%, 100% {
+    transform: scale(1);
+  }
+  8% {
+    transform: scale(1.045);
+  }
+  18% {
+    transform: scale(1);
+  }
+}
+
+@keyframes cft-flow-indicator-pulse {
+  0%, 80%, 100% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+  8% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+  18% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+}
+
+@keyframes cft-flow-head-pulse {
+  0%, 82%, 100% {
+    opacity: 0.58;
+    transform: translateY(0);
+  }
+  7% {
+    opacity: 1;
+    transform: translateY(1.8px);
+  }
+  16% {
+    opacity: 0.58;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cft-flow-spark-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  3% {
+    opacity: 1;
+    transform: translateY(1px);
+  }
+  12% {
+    opacity: 0.95;
+    transform: translateY(20px);
+  }
+  16%, 100% {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+}
+
+.cft-flow-card {
+  animation: cft-flow-card-highlight 9s ease-in-out infinite;
+}
+
+.cft-flow-badge {
+  animation: cft-flow-badge-lift 9s ease-in-out infinite;
+}
+
+.cft-flow-indicator {
+  animation: cft-flow-indicator-pulse 9s ease-in-out infinite;
+}
+
+.cft-flow-stem {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: cft-qr-line-draw 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.cft-flow-head {
+  animation: cft-flow-head-pulse 9s ease-in-out infinite;
+}
+
+.cft-flow-dot-glow {
+  transform-origin: 0 0;
+  animation: cft-flow-indicator-pulse 9s ease-in-out infinite;
+}
+
+.cft-flow-spark {
+  opacity: 0;
+  animation: cft-flow-spark-drop 9s ease-in-out infinite;
+}
+
+/* Lightweight entrance fade for Where It Fits business category cards */
+@keyframes cft-fit-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cft-fit-card {
+  animation: cft-fit-card-in 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .cft-card:hover {
+    transform: none;
+  }
+  .cft-fit-card {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+  .cft-qr-stand-enter,
+  .cft-qr-dot,
+  .cft-qr-halo,
+  .cft-orbit-ring-a,
+  .cft-orbit-ring-b,
+  .cft-pedestal-glow,
+  .cft-icon-stage,
+  .cft-icon-body,
+  .cft-platform-node:hover .cft-icon-hover,
+  .cft-flow-card,
+  .cft-flow-badge,
+  .cft-flow-indicator,
+  .cft-flow-head,
+  .cft-flow-dot-glow {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    animation: none !important;
+  }
+  .cft-qr-line,
+  .cft-flow-stem {
+    stroke-dashoffset: 0 !important;
+    opacity: 1 !important;
+    animation: none !important;
+  }
+  .cft-icon-glow {
+    opacity: 0.18 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+  .cft-icon-ring,
+  .cft-qr-particle,
+  .cft-flow-spark {
+    display: none !important;
+  }
+}

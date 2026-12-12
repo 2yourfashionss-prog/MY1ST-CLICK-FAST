@@ -1,0 +1,49 @@
+# Click-Fast Technology — Search & AI Discovery Crawler Policy
+# Search and AI search discovery crawlers are explicitly allowed.
+# Model-training crawlers are managed separately below to preserve owner preferences.
+#
+# Official crawler documentation references:
+# - Google Search Crawlers: https://developers.google.com/search/docs/crawling-indexing/overview-google-crawlers
+# - Bing Webmaster Guidelines: https://www.bing.com/webmasters/help/webmasters-guidelines-30fba23a
+# - OpenAI Crawlers (OAI-SearchBot vs GPTBot): https://platform.openai.com/docs/bots
+
+# --- Search Engine & AI Search Discovery Crawlers (Allowed) ---
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+# --- AI Model Training Crawlers (Kept Separate from Search Discovery) ---
+# Not automatically opted in; update to "Allow: /" only if the website owner
+# explicitly decides to allow content use for foundation model training.
+User-agent: GPTBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+# --- Default Policy for Other Legitimate Search & Web Crawlers ---
+User-agent: *
+Allow: /
+
+# Replace with full canonical URL (e.g. https://your-live-domain/sitemap.xml) once custom domain is confirmed
+Sitemap: /sitemap.xml
